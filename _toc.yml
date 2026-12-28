@@ -1,0 +1,5 @@
+format: jb-book
+root: 00.md
+chapters:    
+      - file: 01_footprint.ipynb
+      - file: 02_circular.ipynb
