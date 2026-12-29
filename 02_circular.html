@@ -66,6 +66,7 @@ const thebe_selector_output = ".output, .cell_output"
     <link rel="shortcut icon" href="_static/Ham.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="使用工具" href="03.html" />
     <link rel="prev" title="知伯地區現存枋仔厝建築輪廓分布" href="01_footprint.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -176,6 +177,8 @@ const thebe_selector_output = ".output, .cell_output"
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_footprint.html"><strong>知伯地區現存枋仔厝建築輪廓分布</strong></a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>步口方位角分析</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="03.html">使用工具</a></li>
+
 </ul>
 
     </div>
@@ -343,7 +346,7 @@ document.write(`
                   
   <section id="id1">
 <h1><strong>步口方位角分析</strong><a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h1>
-<p>利用先前完成的枋仔厝建築輪廓繪製垂直於正身步口方向的線段，再利用QGIS屬性資料表中的欄位計算機自動計算角度並匯出成<code class="docutils literal notranslate"><span class="pre">xlsx</span></code>。我在這裡嘗試使用python的資料分析插件<code class="docutils literal notranslate"><span class="pre">numpy</span></code>來盤點方位角資料。</p>
+<p>利用先前完成的枋仔厝建築輪廓繪製垂直於正身步口方向的線段，再利用QGIS屬性資料表中的欄位計算機自動計算角度並匯出成.xlsx後使用<code class="docutils literal notranslate"><span class="pre">pandas</span></code>匯入。我在這裡繼續使用<code class="docutils literal notranslate"><span class="pre">numpy</span></code>來盤點方位角資料並進行初步檢驗。</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -355,8 +358,6 @@ document.write(`
     <span class="n">sheet_name</span><span class="o">=</span><span class="s2">&quot;azimuth&quot;</span><span class="p">,</span>
     <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;openpyxl&quot;</span>
 <span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;========== Excel 原始資料 ==========&quot;</span><span class="p">)</span>
 
 
 <span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">option_context</span><span class="p">(</span>
@@ -424,9 +425,6 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>========== Excel 原始資料 ==========
-</pre></div>
-</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -719,7 +717,7 @@ document.write(`
 </div>
 </div>
 </div>
-<p>確認無誤後就可以開始進行分析，我首先想知道枋仔厝步口方位角的分布狀況，是否集中於特定方位？這裡使用<code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>來繪製<strong>枋仔厝步口方位角玫瑰圖</strong>，結果如下。</p>
+<p>確認無誤後就可以開始進行分析，我首先想知道枋仔厝步口方位角的分布狀況，是否集中於特定方位？<code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>是Python環境中進行資料視覺化的函式庫，我在這裡主要用來繪製<strong>枋仔厝步口方位角玫瑰圖</strong>，結果如下。</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -976,6 +974,15 @@ document.write(`
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title"><strong>知伯地區現存枋仔厝建築輪廓分布</strong></p>
       </div>
+    </a>
+    <a class="right-next"
+       href="03.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">使用工具</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
